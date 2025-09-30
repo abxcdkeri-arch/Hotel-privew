@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Interface - GourmetGo</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for owner.html */
+        body {
+            display: block; /* Override flex from main style.css */
+            padding: 2rem;
+        }
+
+        .owner-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background-color: var(--dark-color);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .owner-container h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .order-timing-control {
+            background-color: #34495e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .order-timing-control label {
+            color: var(--light-color);
+        }
+
+        .order-timing-control input[type="time"] {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #2c3e50;
+            color: var(--light-color);
+        }
+
+        .order-timing-control button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-timing-control button:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .owner-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #34495e;
+        }
+
+        .owner-tabs button {
+            background-color: transparent;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            color: var(--light-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .owner-tabs button:hover {
+            color: var(--primary-color);
+        }
+
+        .owner-tabs button.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Orders Tab */
+        .order-card {
+            background-color: #34495e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .order-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .order-card p {
+            margin-bottom: 0.25rem;
+        }
+
+        .order-card .order-items-list {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+            border-left: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .order-card .order-items-list li {
+            list-style: disc;
+            margin-bottom: 0.2rem;
+        }
+
+        .order-card .order-status {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .order-card .order-status select {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #2c3e50;
+            color: var(--light-color);
+            margin-left: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .order-card .order-status button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .order-card .order-status button:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        /* Menu Management Tab */
+        .menu-item-form {
+            background-color: #34495e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .menu-item-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+
+        .menu-item-form input[type="text"],
+        .menu-item-form input[type="number"],
+        .menu-item-form input[type="url"] {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #555;
+            border-radius: 5px;
+            background-color: #2c3e50;
+            color: var(--light-color);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .menu-item-form button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-item-form button:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        .menu-management-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-management-item {
+            background-color: #34495e;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-management-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 1rem;
+        }
+
+        .menu-management-item-info {
+            flex-grow: 1;
+        }
+
+        .menu-management-item-info h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .menu-management-item-actions button {
+            background-color: #e74c3c;
+            color: var(--light-color);
+            border: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-management-item-actions button:hover {
+            background-color: #c0392b;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background-color: #2c3e50;
+            margin: 10% auto;
+            padding: 2rem;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        #password-prompt {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        #password-prompt h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        #password-prompt input {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background-color: #2c3e50;
+            color: var(--light-color);
+            margin-bottom: 1rem;
+        }
+
+        #password-prompt button {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #password-prompt button:hover {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .modal-content {
+            animation: fadeIn 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div id="password-prompt">
+        <h2>Enter Password</h2>
+        <input type="password" id="password-input">
+        <button id="password-submit">Submit</button>
+    </div>
+
+    <div class="owner-container" style="display: none;">
+        <h1>Owner Dashboard</h1>
+
+        <div class="order-timing-control">
+            <h2>Order Timing</h2>
+            <label for="start-time">Start Time:</label>
+            <input type="text" id="start-time" placeholder="hh:mm">
+            <select id="start-ampm">
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
+            <label for="end-time">End Time:</label>
+            <input type="text" id="end-time" placeholder="hh:mm">
+            <select id="end-ampm">
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
+            <button id="save-timing-btn">Save</button>
+        </div>
+
+        <div class="owner-tabs">
+            <button id="orders-tab-btn" class="active">Orders</button>
+            <button id="menu-tab-btn">Menu Management</button>
+        </div>
+
+        <div id="orders-tab" class="tab-content active">
+            <h2>Current Orders</h2>
+            <div id="orders-list">
+                <!-- Orders will be loaded here by JavaScript -->
+            </div>
+        </div>
+
+        <div id="menu-tab" class="tab-content">
+            <h2>Manage Menu Items</h2>
+            <div class="menu-item-form">
+                <h3>Add New Item</h3>
+                <form id="add-menu-item-form">
+                    <label for="item-name">Item Name:</label>
+                    <input type="text" id="item-name" required>
+
+                    <label for="item-price">Price:</label>
+                    <input type="number" id="item-price" step="0.01" required>
+
+                    <label for="item-image">Image URL:</label>
+                    <input type="url" id="item-image" required>
+
+                    <button type="submit">Add Item</button>
+                </form>
+            </div>
+
+            <h3>Existing Menu Items</h3>
+            <div id="menu-management-list" class="menu-management-list">
+                <!-- Existing menu items will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="owner.js"></script>
+
+    <!-- Edit Item Modal -->
+    <div id="edit-item-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Edit Menu Item</h2>
+            <form id="edit-item-form">
+                <input type="hidden" id="edit-item-id">
+                <label for="edit-item-name">Item Name:</label>
+                <input type="text" id="edit-item-name" required>
+
+                <label for="edit-item-price">Price:</label>
+                <input type="number" id="edit-item-price" step="0.01" required>
+
+                <label for="edit-item-image">Image URL:</label>
+                <input type="url" id="edit-item-image" required>
+
+                <button type="submit">Update Item</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
